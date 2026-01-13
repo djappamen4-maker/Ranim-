@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Ranim 🎂</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        background: radial-gradient(circle at bottom, #1a0033, #000);
+        overflow: hidden;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* 🌌 FIREWORKS */
+      .firework {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ff5ea8;
+        animation: explode 1.2s ease-out forwards;
+      }
+
+      @keyframes explode {
+        from {
+          transform: scale(1);
+          opacity: 1;
+        }
+        to {
+          transform: scale(12);
+          opacity: 0;
+        }
+      }
+
+      /* 🎉 CONTAINER */
+      .container {
+        text-align: center;
+        z-index: 2;
+        animation: fadeZoom 2s ease;
+      }
+
+      @keyframes fadeZoom {
+        from {
+          opacity: 0;
+          transform: scale(0.6);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        text-shadow: 0 0 15px #ff5ea8;
+        animation: glow 2s infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px #ff5ea8;
+        }
+        to {
+          text-shadow: 0 0 30px #ff9ad5;
+        }
+      }
+
+      /* 🎂 CAKE */
+      .cake {
+        margin: 30px auto;
+        width: 140px;
+        position: relative;
+        animation: floatCake 3s ease-in-out infinite;
+      }
+
+      @keyframes floatCake {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .layer {
+        height: 35px;
+        border-radius: 10px;
+      }
+
+      .layer1 {
+        background: #ffb6c1;
+      }
+      .layer2 {
+        background: #ff8fab;
+        margin-top: 5px;
+      }
+      .layer3 {
+        background: #ff5ea8;
+        margin-top: 5px;
+      }
+
+      .candle {
+        position: absolute;
+        top: -30px;
+        width: 8px;
+        height: 30px;
+        background: white;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .flame {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        width: 10px;
+        height: 14px;
+        background: orange;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        animation: flicker 0.3s infinite;
+      }
+
+      @keyframes flicker {
+        0% {
+          transform: translateX(-50%) scale(1);
+        }
+        50% {
+          transform: translateX(-50%) scale(1.2);
+        }
+        100% {
+          transform: translateX(-50%) scale(1);
+        }
+      }
+
+      /* 💖 BUTTON */
+      button {
+        padding: 14px 30px;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(45deg, #ff5ea8, #ff2d7a);
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(255, 94, 168, 0.7);
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* ❤️ FLOATING HEARTS */
+      .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+      }
+
+      @keyframes floatUp {
+        from {
+          transform: translateY(110vh);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-10vh);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🎉 Happy Birthday Ranim 🎂</h1>
+
+      <div class="cake">
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+        <div class="layer layer1"></div>
+        <div class="layer layer2"></div>
+        <div class="layer layer3"></div>
+      </div>
+
+      <button onclick="celebrate()">🎆 Celebrate 🎆</button>
+    </div>
+
+    <script>
+      /* 🎆 FIREWORKS */
+      function firework() {
+        let f = document.createElement("div");
+        f.className = "firework";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 60 + "vh";
+        f.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1200);
+      }
+
+      setInterval(firework, 900);
+
+      /* 💖 HEARTS */
+      function celebrate() {
+        for (let i = 0; i < 25; i++) {
+          let h = document.createElement("div");
+          h.className = "heart";
+          h.innerHTML = "❤️";
+          h.style.left = Math.random() * 100 + "vw";
+          h.style.animationDuration = Math.random() * 3 + 4 + "s";
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 7000);
+        }
+      }
+    </script>
+  </body>
+</html>
